@@ -136,8 +136,14 @@ export function Header() {
             ))}
 
             <Link
-              href="/#showroom"
-              className="whitespace-nowrap font-label text-label-lg text-on-surface transition-colors hover:text-primary"
+              href="/showroom"
+              aria-current={isActive("/showroom") ? "page" : undefined}
+              className={cn(
+                "whitespace-nowrap font-label text-label-lg transition-colors hover:text-primary",
+                isActive("/showroom")
+                  ? "font-bold text-primary"
+                  : "text-on-surface",
+              )}
             >
               Showroom
             </Link>
@@ -277,9 +283,15 @@ export function Header() {
                 Tous nos luminaires
               </Link>
               <Link
-                href="/#showroom"
+                href="/showroom"
                 onClick={closeMobile}
-                className="rounded-input px-gutter-sm py-2 font-title text-title-md text-on-surface transition-colors hover:bg-surface-container hover:text-primary"
+                aria-current={isActive("/showroom") ? "page" : undefined}
+                className={cn(
+                  "rounded-input px-gutter-sm py-2 font-title text-title-md transition-colors hover:bg-surface-container hover:text-primary",
+                  isActive("/showroom")
+                    ? "font-bold text-primary"
+                    : "text-on-surface",
+                )}
               >
                 Showroom Casablanca
               </Link>

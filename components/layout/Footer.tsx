@@ -4,10 +4,7 @@ import { Clock, MapPin, Phone, RotateCcw, ShieldCheck, Truck } from "lucide-reac
 
 export function Footer() {
   return (
-    <footer
-      id="showroom"
-      className="mt-auto scroll-mt-24 border-t border-outline bg-surface-container"
-    >
+    <footer className="mt-auto border-t border-outline bg-surface-container">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-xl px-page-margin py-section md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-gutter-sm">
           <Image
