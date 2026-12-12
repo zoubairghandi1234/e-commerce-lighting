@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ChevronDown,
   MapPin,
   Menu,
   Search,
@@ -31,7 +30,6 @@ export function Header() {
   const { totals, openCart, ready } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const categoriesRef = useRef<HTMLDetailsElement>(null);
 
   const isCatalog = catalogPaths.has(pathname);
   const isSticky =
@@ -39,10 +37,6 @@ export function Header() {
     pathname.startsWith("/produits/") ||
     pathname === "/commande";
   const showUtility = !isCatalog;
-
-  useEffect(() => {
-    categoriesRef.current?.removeAttribute("open");
-  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -125,38 +119,6 @@ export function Header() {
             className="hidden items-center gap-gutter-lg lg:flex"
             aria-label="Navigation principale"
           >
-            <details ref={categoriesRef} className="group relative">
-              <summary className="flex cursor-pointer list-none items-center gap-gutter-xs font-label text-label-lg text-on-surface transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
-                <span>Catégories</span>
-                <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="absolute left-0 top-full z-40 pt-3">
-                <div className="w-64 rounded-card border border-outline bg-surface p-gutter-sm shadow-xl">
-                  {categories.map((category) => (
-                    <Link
-                      key={category.slug}
-                      href={category.href}
-                      className="flex items-center justify-between rounded-input px-gutter-sm py-2 font-label text-label-md text-on-surface transition-colors hover:bg-primary-container hover:text-primary"
-                    >
-                      <span>{category.name}</span>
-                      <span className="font-mono text-mono-md text-on-surface-variant">
-                        {String(category.slug.length).padStart(2, "0")}
-                      </span>
-                    </Link>
-                  ))}
-                  <div className="mt-1 border-t border-outline pt-1">
-                    <Link
-                      href="/luminaires"
-                      className="flex items-center justify-between rounded-input px-gutter-sm py-2 font-label text-label-md text-primary transition-colors hover:bg-primary-container"
-                    >
-                      Tous nos luminaires
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </details>
-
             {categories.map((category) => (
               <Link
                 key={category.slug}
@@ -173,12 +135,6 @@ export function Header() {
               </Link>
             ))}
 
-            <Link
-              href="/luminaires?tri=nouveautes"
-              className="font-label text-label-lg text-on-surface transition-colors hover:text-primary"
-            >
-              Nouveautés
-            </Link>
             <Link
               href="/#showroom"
               className="whitespace-nowrap font-label text-label-lg text-on-surface transition-colors hover:text-primary"
@@ -303,9 +259,6 @@ export function Header() {
             </form>
 
             <nav className="mt-gutter-lg flex flex-col gap-1" aria-label="Navigation mobile">
-              <p className="mb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
-                Catégories
-              </p>
               {categories.map((category) => (
                 <Link
                   key={category.slug}
@@ -322,13 +275,6 @@ export function Header() {
                 className="rounded-input px-gutter-sm py-2 font-title text-title-md text-on-surface transition-colors hover:bg-surface-container hover:text-primary"
               >
                 Tous nos luminaires
-              </Link>
-              <Link
-                href="/luminaires?tri=nouveautes"
-                onClick={closeMobile}
-                className="rounded-input px-gutter-sm py-2 font-title text-title-md text-on-surface transition-colors hover:bg-surface-container hover:text-primary"
-              >
-                Nouveautés
               </Link>
               <Link
                 href="/#showroom"

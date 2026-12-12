@@ -1,25 +1,50 @@
 import type { CategorySlug, Product } from "@/types/catalog";
 
-const sceneByCategory: Record<CategorySlug, string> = {
-  lustres: "/images/site/hero-salon.jpg",
-  suspensions: "/images/site/hero-salon.jpg",
-  "appliques-murales": "/images/site/showroom.jpg",
-  "lampes-lampadaires": "/images/site/hero-salon.jpg",
+// Real Coral Bay product photos, imported from "photo coralbaylighting products"
+// by scripts/import-product-images.sh. Each product has one square studio cutout
+// and one or more room photos.
+const realImageBase = "/images/products/real";
+
+const roomPhotoCount: Record<string, number> = {
+  "applique-exterieure-architectural": 2,
+  "applique-exterieure-ip65": 3,
+  "applique-murale-albatre": 3,
+  "applique-murale-dual": 3,
+  "applique-murale-orb": 3,
+  "chandelier-elan-dore": 1,
+  "lampadaire-arc-bronze": 1,
+  "lampadaire-trepied-architecte": 1,
+  "lampe-a-poser-terrazzo": 1,
+  "lampe-a-poser-travertin": 3,
+  "lampe-de-table-laiton-opale": 1,
+  "lustre-architectural-racine": 1,
+  "lustre-geometrique-stella": 1,
+  "lustre-lineaire-anfa": 2,
+  "suspension-aura": 3,
+  "suspension-cone-noir-mat": 3,
+  "suspension-dome-noir-or": 3,
+  "suspension-lineaire-wood": 3,
+  "suspension-multi-globe": 1,
+  "suspension-opale-cascade": 3,
+  "suspension-rotin-boheme": 3,
+  "suspension-sculpturale-laiton": 3,
+  "suspension-trio-verre-ambre": 3,
 };
 
-function buildGallery(image: string, category: CategorySlug): string[] {
-  const dot = image.lastIndexOf(".");
-  const base = image.slice(0, dot);
-  const extension = image.slice(dot + 1);
-  return [
-    image,
-    `${base}-detail.${extension}`,
-    `${base}-zoom.${extension}`,
-    sceneByCategory[category],
-  ];
+function realImage(slug: string): string {
+  return `${realImageBase}/${slug}-studio.webp`;
 }
 
-type ProductInput = Omit<Product, "gallery">;
+function realGallery(slug: string): string[] {
+  const count = roomPhotoCount[slug] ?? 0;
+  const roomPhotos = Array.from(
+    { length: count },
+    (_, index) => `${realImageBase}/${slug}-ambiance-${index + 1}.webp`,
+  );
+  return [realImage(slug), ...roomPhotos];
+}
+
+type ProductInput = Omit<Product, "image" | "gallery">;
 
 const catalog: ProductInput[] = [
   {
@@ -31,7 +56,6 @@ const catalog: ProductInput[] = [
     description:
       "Lustre linéaire à structure noire mat et finitions laiton, pensé pour les grandes tables et les espaces de réception. Sa lumière diffuse et homogène souligne la matière sans éblouir.",
     category: "lustres",
-    image: "/images/products/lustre-lineaire-anfa.png",
     rating: 5,
     reviews: 121,
     sku: "CBL-LUS-018",
@@ -53,7 +77,6 @@ const catalog: ProductInput[] = [
     description:
       "Suspension architecturale à globes en verre opalin soufflé et armature en laiton brossé. Diffusion lumineuse douce 2700K idéale pour salle à manger, îlot ou réception.",
     category: "suspensions",
-    image: "/images/products/suspension-sculpturale-laiton.png",
     rating: 5,
     reviews: 121,
     sku: "CBL-SUS-042",
@@ -75,7 +98,6 @@ const catalog: ProductInput[] = [
     description:
       "Applique murale en pierre d'albâtre naturelle et laiton doré. Chaque pièce révèle des veines uniques et diffuse une lumière ambrée, chaude et enveloppante.",
     category: "appliques-murales",
-    image: "/images/products/applique-murale-albatre.jpg",
     rating: 5,
     reviews: 89,
     sku: "CBL-APP-011",
@@ -96,7 +118,6 @@ const catalog: ProductInput[] = [
     description:
       "Lampe à poser au socle en travertin naturel et abat-jour en lin. Une pièce sobre et tactile qui apporte une lumière tamisée aux salons, chevets et bureaux.",
     category: "lampes-lampadaires",
-    image: "/images/products/lampe-a-poser-travertin.jpg",
     rating: 5,
     reviews: 64,
     sku: "CBL-LAM-007",
@@ -117,7 +138,6 @@ const catalog: ProductInput[] = [
     description:
       "Trois globes en verre strié ambré suspendus à des hauteurs différentes. Un jeu de volumes et de reflets qui réchauffe instantanément une cuisine ou une salle à manger.",
     category: "suspensions",
-    image: "/images/products/suspension-trio-verre-ambre.png",
     rating: 5,
     reviews: 94,
     sku: "CBL-SUS-023",
@@ -138,7 +158,6 @@ const catalog: ProductInput[] = [
     description:
       "Lampadaire arc au bras en bronze brossé et socle en marbre blanc. Sa portée généreuse surplombe un canapé ou un fauteuil de lecture avec une élégance intemporelle.",
     category: "lampes-lampadaires",
-    image: "/images/products/lampadaire-arc-bronze.png",
     rating: 5,
     reviews: 53,
     sku: "CBL-LPD-004",
@@ -159,7 +178,6 @@ const catalog: ProductInput[] = [
     description:
       "Suspension en aluminium noir mat à l'intérieur doré. Le contraste du dôme concentre la lumière vers la table et crée un halo chaleureux dans les espaces de vie.",
     category: "suspensions",
-    image: "/images/products/suspension-dome-noir-or.jpg",
     rating: 5,
     reviews: 108,
     sku: "CBL-SUS-031",
@@ -180,7 +198,6 @@ const catalog: ProductInput[] = [
     description:
       "Applique extérieure étanche IP65 en aluminium anthracite et verre strié. Résistante aux intempéries, elle éclaire façades, terrasses et entrées avec une lumière nette et sans éblouissement.",
     category: "appliques-murales",
-    image: "/images/products/applique-exterieure-ip65.jpg",
     rating: 5,
     reviews: 42,
     sku: "CBL-EXT-009",
@@ -201,7 +218,6 @@ const catalog: ProductInput[] = [
     description:
       "Lustre géométrique en métal noir et laiton, composé de volumes ouverts et de huit points lumineux. Une silhouette graphique qui structure un séjour ou un hall d'hôtel.",
     category: "lustres",
-    image: "/images/products/lustre-geometrique-stella.png",
     rating: 5,
     reviews: 121,
     sku: "CBL-LUS-026",
@@ -223,7 +239,6 @@ const catalog: ProductInput[] = [
     description:
       "Pièce maîtresse composée de douze globes opalins sur une structure en laiton brossé. Pensé pour les grands volumes, halls et projets hôteliers, il diffuse une lumière généreuse et veloutée.",
     category: "lustres",
-    image: "/images/products/lustre-architectural-racine.jpg",
     rating: 5,
     reviews: 87,
     sku: "CBL-LUS-033",
@@ -245,7 +260,6 @@ const catalog: ProductInput[] = [
     description:
       "Chandelier à structure articulée et finition dorée, composé de bras fins et de diffuseurs en cristal. Une présence lumineuse spectaculaire pour les réceptions et les projets d'exception.",
     category: "lustres",
-    image: "/images/products/chandelier-elan-dore.jpg",
     rating: 5,
     reviews: 76,
     sku: "CBL-LUS-041",
@@ -267,7 +281,6 @@ const catalog: ProductInput[] = [
     description:
       "Une suspension sculpturale d'exception pour sublimer votre séjour ou salle à manger. Design contemporain, verre soufflé et lumière chaleureuse pour une atmosphère unique.",
     category: "suspensions",
-    image: "/images/products/suspension-aura.png",
     rating: 5,
     reviews: 121,
     sku: "CBL-SUS-019",
@@ -289,7 +302,6 @@ const catalog: ProductInput[] = [
     description:
       "Six globes opalins suspendus à des câbles réglables sur une rosace en laiton brossé. Une composition aérienne et modulable, parfaite au-dessus d'une table ou d'un îlot.",
     category: "suspensions",
-    image: "/images/products/suspension-multi-globe.png",
     rating: 5,
     reviews: 121,
     sku: "CBL-SUS-014",
@@ -310,7 +322,6 @@ const catalog: ProductInput[] = [
     description:
       "Suspension linéaire associant un profil en noyer massif à une structure noire et des diffuseurs opalins. Une lumière douce et dimmable qui met en valeur les matières naturelles.",
     category: "suspensions",
-    image: "/images/products/suspension-lineaire-wood.jpg",
     rating: 5,
     reviews: 98,
     sku: "CBL-SUS-027",
@@ -331,7 +342,6 @@ const catalog: ProductInput[] = [
     description:
       "Suspension en fibre naturelle tressée à la main. Sa texture organique filtre la lumière et apporte une chaleur bohème aux chambres, entrées et coins lecture.",
     category: "suspensions",
-    image: "/images/products/suspension-rotin-boheme.jpg",
     rating: 5,
     reviews: 66,
     sku: "CBL-SUS-036",
@@ -352,7 +362,6 @@ const catalog: ProductInput[] = [
     description:
       "Suspension conique en aluminium thermolaqué noir mat, intérieur doré. Une pièce minimaliste et graphique qui concentre la lumière sur le plan de travail ou la table.",
     category: "suspensions",
-    image: "/images/products/suspension-cone-noir-mat.jpg",
     rating: 5,
     reviews: 73,
     sku: "CBL-SUS-029",
@@ -373,7 +382,6 @@ const catalog: ProductInput[] = [
     description:
       "Cascade de petits globes en verre opalin soufflé, suspendus à un câble réglable. Une pluie de lumière délicate pour les escaliers, les halls et les grandes hauteurs.",
     category: "suspensions",
-    image: "/images/products/suspension-opale-cascade.jpg",
     rating: 5,
     reviews: 112,
     sku: "CBL-SUS-038",
@@ -394,7 +402,6 @@ const catalog: ProductInput[] = [
     description:
       "Applique murale composée d'une sphère en verre dépoli posée sur un support en laiton. Une lumière douce et uniforme pour les chevets, couloirs et espaces d'accueil.",
     category: "appliques-murales",
-    image: "/images/products/applique-murale-orb.png",
     rating: 5,
     reviews: 57,
     sku: "CBL-APP-003",
@@ -416,7 +423,6 @@ const catalog: ProductInput[] = [
     description:
       "Applique murale à double faisceau orientable en aluminium noir. Compacte et fonctionnelle, elle accompagne la lecture et souligne les volumes d'un couloir.",
     category: "appliques-murales",
-    image: "/images/products/applique-murale-dual.jpg",
     rating: 5,
     reviews: 48,
     sku: "CBL-APP-006",
@@ -437,7 +443,6 @@ const catalog: ProductInput[] = [
     description:
       "Applique extérieure IP65 à ligne architecturale, en aluminium et verre strié. Elle dessine des jeux d'ombre et de lumière sur les façades et les terrasses.",
     category: "appliques-murales",
-    image: "/images/products/applique-exterieure-architectural.jpg",
     rating: 5,
     reviews: 39,
     sku: "CBL-EXT-012",
@@ -458,7 +463,6 @@ const catalog: ProductInput[] = [
     description:
       "Petite lampe à poser au socle en terrazzo et dôme blanc mat. Un format nomade et joyeux, idéal sur une table de chevet, un bureau ou une console d'entrée.",
     category: "lampes-lampadaires",
-    image: "/images/products/lampe-a-poser-terrazzo.jpg",
     rating: 5,
     reviews: 121,
     sku: "CBL-LAM-002",
@@ -480,7 +484,6 @@ const catalog: ProductInput[] = [
     description:
       "Lampe de table en laiton et verre opalin, équipée d'un variateur tactile. Sa lumière réglable en fait une compagne idéale pour les chambres et les espaces de travail.",
     category: "lampes-lampadaires",
-    image: "/images/products/lampe-de-table-laiton-opale.jpg",
     rating: 5,
     reviews: 51,
     sku: "CBL-LAM-009",
@@ -501,7 +504,6 @@ const catalog: ProductInput[] = [
     description:
       "Lampadaire trépied à structure en acier noir et abat-jour en lin naturel. Une allure d'atelier, une lumière enveloppante et un format discret pour les salons et bureaux.",
     category: "lampes-lampadaires",
-    image: "/images/products/lampadaire-trepied-architecte.jpg",
     rating: 5,
     reviews: 44,
     sku: "CBL-LPD-008",
@@ -518,7 +520,8 @@ const catalog: ProductInput[] = [
 
 export const products: Product[] = catalog.map((product) => ({
   ...product,
-  gallery: buildGallery(product.image, product.category),
+  image: realImage(product.slug),
+  gallery: realGallery(product.slug),
 }));
 
 export const productBySlug = Object.fromEntries(

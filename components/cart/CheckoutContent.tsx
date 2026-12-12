@@ -164,7 +164,7 @@ export function CheckoutContent() {
                     alt={item.name}
                     width={160}
                     height={160}
-                    className="size-full object-cover"
+                    className="size-full object-contain p-1.5"
                   />
                 </Link>
                 <div className="min-w-0 flex-1">

@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "Coral Bay Lighting — Luminaires design au Maroc",
     description:
       "Lustres, suspensions et appliques design. Showroom à Casablanca, livraison partout au Maroc.",
-    images: ["/images/products/suspension-sculpturale-laiton.png"],
+    images: ["/images/products/real/suspension-sculpturale-laiton-studio.webp"],
   },
 };
 

@@ -31,7 +31,7 @@ export function ProductGallery({ images, name, badge }: ProductGalleryProps) {
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
+          className="object-contain p-6"
         />
       </div>
 
@@ -55,7 +55,7 @@ export function ProductGallery({ images, name, badge }: ProductGalleryProps) {
               alt=""
               width={240}
               height={240}
-              className="size-full object-cover"
+              className="size-full object-contain p-1"
             />
           </button>
         ))}

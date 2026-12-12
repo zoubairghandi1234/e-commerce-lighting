@@ -37,12 +37,12 @@ export default function HomePage() {
           </div>
           <div className="relative h-full min-h-[280px] lg:col-span-5 lg:min-h-[380px]">
             <Image
-              src="/images/products/suspension-sculpturale-laiton.png"
+              src="/images/products/real/suspension-sculpturale-laiton-studio.webp"
               alt="Suspension sculpturale en laiton brossé et verre opalin Coral Bay Lighting"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
+              className="object-contain p-4"
             />
           </div>
         </div>
